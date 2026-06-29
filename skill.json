@@ -1,0 +1,40 @@
+{
+  "name": "commerce-fraud-detection-agent-skill",
+  "description": "Commerce transaction fraud detection agent skill. Analyzes billing mismatch indicators, transaction velocities, high-risk email domains, and output order security recommendations.",
+  "version": "1.0.0",
+  "author": "alphaparkinc",
+  "inputs": {
+    "order_details": {
+      "type": "object",
+      "properties": {
+        "order_id": { "type": "string" },
+        "total_amount": { "type": "number" },
+        "email": { "type": "string" },
+        "ip_country": { "type": "string" },
+        "billing_address": {
+          "type": "object",
+          "properties": { "country": { "type": "string" } }
+        },
+        "shipping_address": {
+          "type": "object",
+          "properties": { "country": { "type": "string" } }
+        }
+      },
+      "required": ["order_id", "total_amount", "email", "ip_country", "billing_address", "shipping_address"]
+    }
+  },
+  "outputs": {
+    "fraud_risk_score": {
+      "type": "integer"
+    },
+    "risk_triggers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "action_recommendation": {
+      "type": "string",
+      "enum": ["approve", "review", "block"]
+    }
+  },
+  "prompt": "You are a fraud analyst agent. Evaluate the order transaction records for risk indicators (IP mismatch, disposable email domains, high value transactions) and determine the risk rating."
+}
